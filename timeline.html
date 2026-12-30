@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<!-- Island Ledger: Trump Timeline v3.0 | Elina Cyra — rebuilt Apr 2026 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trump Timeline — The Island Ledger</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+:root {
+  --bg:          #F5F0E8;
+  --surface:     #FAF6EE;
+  --surface2:    #F0EAD8;
+  --border:      rgba(90,65,30,.15);
+  --border2:     rgba(90,65,30,.08);
+  --gold:        #B8963E;
+  --gold-dim:    rgba(184,150,62,.25);
+  --gold-pale:   rgba(184,150,62,.07);
+  --red:         #8B2020;
+  --green:       #2A5A3A;
+  --green-dim:   rgba(42,90,58,.12);
+  --blue:        #1B3A6B;
+  --blue-dim:    rgba(27,58,107,.1);
+  --amber:       #9B5A10;
+  --text:        #2C1810;
+  --text-dim:    #5A4030;
+  --text-faint:  #8B6B50;
+  --mono:        'Cormorant SC', Georgia, serif;
+  --serif:       'Cormorant Garamond', Georgia, serif;
+  --display:     'Playfair Display', Georgia, serif;
+}
+
+body {
+  background: var(--bg);
+  font-family: var(--serif);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* ── PAGE NAV ── */
+#page-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center;
+  background: #F5F0E8;
+  border-bottom: 1px solid rgba(184,150,62,.4);
+  height: 40px; padding: 0 20px;
+  box-shadow: 0 2px 12px rgba(90,65,30,.08);
+}
+#page-nav::before { content: '✦'; color: #B8963E; font-size: 11.5px; margin-right: 12px; }
+.pnav-back {
+  font-family: var(--mono); font-size: 12.1px; letter-spacing: .16em; text-transform: uppercase;
+  padding: 0 18px; height: 40px; border: none; background: none;
+  color: #8B6B50; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px; transition: color .15s;
+}
+.pnav-back:hover { color: var(--green); }
+.pnav-label {
+  font-family: var(--mono); font-size: 12.1px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--green); padding: 0 18px;
+  border-bottom: 2px solid var(--gold); height: 40px;
+  display: inline-flex; align-items: center;
+}
+
+/* ── TAB BAR ── */
+.tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky; top: 40px; z-index: 100;
+  box-shadow: 0 2px 8px rgba(90,65,30,.06);
+  overflow-x: auto; white-space: nowrap;
+  padding: 0 48px;
+}
+.tab-btn {
+  padding: 14px 28px;
+  font-family: var(--mono); font-size: 10.3px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--text-faint);
+  background: none; border: none; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--text); border-bottom-color: var(--gold); }
+.tab-btn.active.war-tab   { border-bottom-color: #8B2020; }
+.tab-btn.active.money-tab { border-bottom-color: #1B3A6B; }
+.tab-btn.active.legal-tab { border-bottom-color: var(--green); }
+.tab-pill {
+  display: inline-block; margin-left: 7px;
+  padding: 1px 6px; border-radius: 10px; font-size: 9.2px;
+  background: rgba(184,150,62,.12); color: var(--gold);
+}
+.tab-btn.war-tab   .tab-pill { background: rgba(139,32,32,.1);  color: #8B2020; }
+.tab-btn.money-tab .tab-pill { background: rgba(27,58,107,.1);  color: #1B3A6B; }
+.tab-btn.legal-tab .tab-pill { background: rgba(42,90,58,.12);  color: var(--green); }
+
+/* ── TAB PANELS ── */
+.tab-panel { display: none !important; }
+.tab-panel.active { display: block !important; }
+
+/* ── PAGE WRAP ── */
+.page-wrap { padding-top: 40px; min-height: 100vh; position: relative; z-index: 1; }
+
+header {
+  padding: 48px 48px 32px;
+  border-bottom: 1px solid var(--border2);
+}
+header::after {
+  content: '';
+  display: block; height: 1px; margin-top: 32px;
+  background: linear-gradient(90deg, transparent, rgba(184,150,62,.4) 30%, rgba(184,150,62,.4) 70%, transparent);
+}
+.eyebrow {
+  font-family: var(--mono); font-size: 10.3px; letter-spacing: .25em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+}
+h1 {
+  font-family: var(--display); font-size: clamp(22px, 3.2vw, 34px);
+  font-weight: 600; line-height: 1.2; color: var(--green); max-width: 820px;
+}
+.deck-list {
+  list-style: none; margin-top: 20px;
+  display: flex; flex-direction: column; gap: 8px; max-width: 680px;
+}
+.deck-list li {
+  font-family: var(--serif); font-size: 14.5px; line-height: 1.55;
+  color: var(--text-dim); padding-left: 18px; position: relative;
+}
+.deck-list li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 8px; top: 5px; }
+.deck-list li strong { font-family: var(--display); font-weight: 600; color: var(--text); }
+
+/* ── SECTION WRAPPER ── */
+.section-wrap { max-width: 1100px; margin: 0 auto; padding: 40px 48px 80px; }
+.section-intro {
+  font-family: var(--serif); font-size: 15px; line-height: 1.7;
+  color: var(--text-dim); max-width: 680px; margin-bottom: 32px;
+  border-left: 2px solid var(--gold); padding-left: 16px;
+}
+
+/* ── FORMAT B: CLAIM / COUNTERCLAIM ── */
+.cc-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border: 0.5px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.cc-meta {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 14px;
+  padding: 8px 18px;
+  background: var(--surface2);
+  border-bottom: 0.5px solid var(--border);
+}
+.cc-date {
+  font-family: var(--mono); font-size: 11px; color: var(--text-faint);
+  letter-spacing: .06em;
+}
+.cc-badge {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 10px;
+}
+/* badge colours */
+.badge-ts    { background: #fff3e0; color: #7c4200; border: 0.5px solid rgba(212,112,0,.25); }
+.badge-pc    { background: #e8f0fe; color: #1a3a7c; border: 0.5px solid rgba(74,111,176,.25); }
+.badge-af1   { background: #f3e8fe; color: #4a1a7c; border: 0.5px solid rgba(122,74,176,.25); }
+.badge-sp    { background: #e8f5e9; color: #1a5c2a; border: 0.5px solid rgba(74,176,96,.25); }
+.badge-tv    { background: #fce8e6; color: #7c1a1a; border: 0.5px solid rgba(176,74,74,.25); }
+.badge-print { background: #f5f5f5; color: #424242; border: 0.5px solid rgba(0,0,0,.15); }
+.badge-doj   { background: #e3f2fd; color: #0d47a1; border: 0.5px solid rgba(13,71,161,.2); }
+.badge-mkt   { background: #fff8e1; color: #6d4c00; border: 0.5px solid rgba(180,130,0,.25); }
+.badge-pm    { background: #e8eaf6; color: #283593; border: 0.5px solid rgba(40,53,147,.2); }
+.badge-cong  { background: #e0f2f1; color: #004d40; border: 0.5px solid rgba(0,77,64,.2); }
+.badge-legal { background: #f9fbe7; color: #33691e; border: 0.5px solid rgba(51,105,30,.2); }
+.badge-inv   { background: #fbe9e7; color: #bf360c; border: 0.5px solid rgba(191,54,12,.2); }
+.badge-leg   { background: #ede7f6; color: #4527a0; border: 0.5px solid rgba(69,39,160,.2); }
+.badge-coi   { background: #fce4ec; color: #880e4f; border: 0.5px solid rgba(136,14,79,.2); }
+.badge-news  { background: #f1f8e9; color: #33691e; border: 0.5px solid rgba(51,105,30,.2); }
+.badge-gen   { background: var(--surface2); color: var(--text-dim); border: 0.5px solid var(--border); }
+
+.cc-left {
+  padding: 16px 20px 16px 18px;
+  border-right: 0.5px solid var(--border);
+}
+.cc-right { padding: 16px 18px; }
+.cc-col-head {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.head-claim   { color: #7c4200; }
+.head-reality { color: #7c1a1a; }
+
+.cc-text { font-size: 14px; line-height: 1.65; color: var(--text); font-family: var(--serif); }
+.cc-quote {
+  font-style: italic;
+  border-left: 2px solid var(--gold-dim);
+  padding-left: 12px; margin-bottom: 4px;
+  color: var(--text);
+}
+.no-record { color: var(--text-faint); font-size: 13px; }
+.cc-source {
+  margin-top: 12px;
+  font-family: var(--mono); font-size: 10.5px; color: var(--text-faint);
+  letter-spacing: .04em; display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+}
+.src-link {
+  color: var(--text-faint); text-decoration: none;
+  border-bottom: 0.5px solid var(--border); transition: color .15s;
+}
+.src-link:hover { color: var(--text); }
+.flight-link {
+  color: var(--blue); text-decoration: none; font-size: 10px;
+  border: 0.5px solid rgba(27,58,107,.3); border-radius: 10px;
+  padding: 1px 7px; letter-spacing: .05em;
+  transition: all .15s;
+}
+.flight-link:hover { background: var(--blue-dim); color: var(--blue); }
+
+/* ── FORMAT C: MONEY LEDGER ── */
+.money-row {
+  display: grid; grid-template-columns: 240px 1fr 180px;
+  border: 0.5px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.money-meta {
+  padding: 14px 16px;
+  background: var(--surface2);
+  border-right: 0.5px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.money-body { padding: 14px 18px; border-right: 0.5px solid var(--border); }
+.money-event {
+  font-family: var(--serif); font-size: 14px; line-height: 1.6;
+  color: var(--text); margin-bottom: 8px; font-weight: 400;
+}
+.money-reality {
+  font-family: var(--mono); font-size: 11px; line-height: 1.6;
+  color: var(--text-dim); letter-spacing: .02em;
+  border-left: 2px solid rgba(139,32,32,.35); padding-left: 10px;
+}
+.money-src {
+  padding: 14px 14px; display: flex; align-items: flex-start;
+  font-family: var(--mono); font-size: 10.5px;
+}
+
+/* ── FORMAT A: LEGAL TABLE ── */
+.table-wrap {
+  overflow-x: auto;
+  border: 0.5px solid var(--border);
+  border-radius: 6px;
+}
+.ev-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px; font-family: var(--mono);
+}
+.ev-table thead tr { background: var(--surface2); }
+.ev-table th {
+  padding: 10px 16px; text-align: left;
+  font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--text-faint); font-weight: 400;
+  border-bottom: 0.5px solid var(--border);
+}
+.ev-table td {
+  padding: 13px 16px; vertical-align: top;
+  border-bottom: 0.5px solid var(--border2);
+  color: var(--text); line-height: 1.55;
+}
+.ev-table tr:last-child td { border-bottom: none; }
+.ev-table tr:hover td { background: var(--gold-pale); }
+.case-cell { width: 28%; }
+.date-cell { width: 13%; white-space: nowrap; color: var(--text-dim); font-size: 12px; }
+.detail-cell { width: 37%; font-family: var(--serif); font-size: 13.5px; }
+.src-cell { width: 12%; }
+.case-name {
+  font-family: var(--display); font-size: 13.5px; font-weight: 600;
+  color: var(--green); margin-bottom: 3px; line-height: 1.3;
+}
+.case-type {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+  color: var(--text-faint); text-transform: uppercase;
+}
+/* status pills */
+.s-pill {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--mono); white-space: nowrap;
+}
+.s-pending { background: #e8f0fe; color: #1a3a7c; border: 0.5px solid rgba(74,111,176,.25); }
+.s-active  { background: #fff8e1; color: #6d4c00; border: 0.5px solid rgba(180,130,0,.25); }
+.s-upheld  { background: #fce8e6; color: #7c1a1a; border: 0.5px solid rgba(176,74,74,.25); }
+.s-ok      { background: #e8f5e9; color: #1a5c2a; border: 0.5px solid rgba(74,176,96,.25); }
+.s-neutral { background: var(--surface2); color: var(--text-dim); border: 0.5px solid var(--border); }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  header { padding: 54px 16px 24px; }
+  .deck-list { display: none; }
+  .section-wrap { padding: 24px 16px 60px; }
+  .tab-bar { padding: 0 8px; }
+  .tab-btn { padding: 12px 14px; font-size: 9.5px; }
+  .cc-row { grid-template-columns: 1fr; }
+  .cc-left { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .money-row { grid-template-columns: 1fr; }
+  .money-meta { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .money-src { border-top: 0.5px solid var(--border); }
+  .table-wrap { font-size: 12px; }
+  .case-name { font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+
+<nav id="page-nav">
+  <a href="index.html" class="pnav-back">&#8592; The Island Ledger</a>
+  <span class="pnav-label">Trump Timeline</span>
+</nav>
+
+<div class="page-wrap">
+
+<header>
+  <div class="eyebrow">Public Record &middot; Updated Apr 2026</div>
+  <h1>Trump Timeline</h1>
+  <ul class="deck-list">
+    <li><strong>The Epstein Files</strong> — Every public statement, claim, and reversal. Cross-referenced against the released EFTA documents.</li>
+    <li><strong>An Illegal War</strong> — Every documented Trump statement on Operation Epic Fury, cross-referenced against what actually happened.</li>
+    <li><strong>The Money</strong> — Who benefits. The timestamped trading anomalies, the prediction market patterns, the conflicts of interest.</li>
+    <li><strong>Legal Track</strong> — Active proceedings across four jurisdictions. Status as of April 27, 2026.</li>
+  </ul>
+</header>
+
+<div class="tab-bar" role="tablist">
+  <button class="tab-btn active"    onclick="switchTab('epstein',this)">The Epstein Files <span class="tab-pill">23 entries</span></button>
+  <button class="tab-btn war-tab"   onclick="switchTab('iran',this)">An Illegal War <span class="tab-pill">27 statements</span></button>
+  <button class="tab-btn money-tab" onclick="switchTab('money',this)">The Money <span class="tab-pill">11 entries</span></button>
+  <button class="tab-btn legal-tab" onclick="switchTab('legal',this)">Legal Track <span class="tab-pill">13 proceedings</span></button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 1: THE EPSTEIN FILES
+═══════════════════════════════════════════ -->
+<div id="tab-epstein" class="tab-panel active">
+  <div class="section-wrap">
+    <p class="section-intro">Every public statement, claim, and administration action on the Epstein files — cross-referenced against the EFTA documents, flight logs, and the public record. Left column: what was said. Right column: what the record shows. Flight log references link to the <a href="https://imanebayoub.github.io/Epstein-Flight-Explorer/" target="_blank" rel="noopener" class="src-link">Epstein Flight Explorer</a> where you can verify routes and passenger manifests.</p>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jun–Sep 2024</span>
+      <span class="cc-badge badge-tv">Interview</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Trump promises on Fox News and Lex Fridman's podcast to release the Epstein files if elected.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.foxnews.com" target="_blank" rel="noopener">Fox News</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Filed under commitments. Became the basis of congressional pressure after election.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Feb 21 2025</span>
+      <span class="cc-badge badge-tv">Interview</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">AG Pam Bondi tells Fox News the Epstein client list is 'sitting on my desk right now to review.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.foxnews.com" target="_blank" rel="noopener">Fox News w/ John Roberts</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">DOJ later stated no such list existed. Triggered congressional push for the EFTA.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Feb 27 2025</span>
+      <span class="cc-badge badge-doj">DOJ Release</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">DOJ drops flight logs and a contact book that is mostly redacted. White House hands binders labelled 'Epstein Files: Phase 1 — Declassified' to conservative influencers.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.justice.gov" target="_blank" rel="noopener">DOJ release</a>&nbsp;&middot;&nbsp;<a class="flight-link" href="https://imanebayoub.github.io/Epstein-Flight-Explorer/" target="_blank" rel="noopener">&#9992; Flight Explorer</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Much of the release was already public. Key names heavily redacted.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 25 2025</span>
+      <span class="cc-badge badge-news">News</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Giuffre, Epstein's most prominent survivor-accuser, dies by suicide in Australia.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://apnews.com" target="_blank" rel="noopener">AP</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Her FBI 302 interview records remain among those not released as of April 2026.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jul 7 2025</span>
+      <span class="cc-badge badge-doj">DOJ Release</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">DOJ declares the client list does not exist, no blackmail evidence found, death was suicide. Same day: DOJ fires Maurene Comey — the prosecutor who actually put Epstein behind bars.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.justice.gov" target="_blank" rel="noopener">DOJ memo Jul 7 2025</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Directly contradicted by EFTA02857524 — a 205-page prosecution memo recommending 60-count indictment, withheld from the initial release.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jul 11–16 2025</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Trump: Epstein is 'somebody nobody cares about' (Jul 12) and the files are 'a big hoax' (Jul 16).</div></div>
+      <div class="cc-source"><a class="src-link" href="https://truthsocial.com" target="_blank" rel="noopener">Truth Social Jul 12 & 16 2025</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">The EFTA passed 427–1 weeks later, indicating 427 members of Congress disagreed.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jul 17 2025</span>
+      <span class="cc-badge badge-gen">Investigative Report</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">WSJ reports Epstein's 2003 birthday book contains a letter in Trump's name — text framed by a hand-drawn naked woman, signed 'Donald.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.wsj.com" target="_blank" rel="noopener">Wall Street Journal (Safdar & Palazzolo)</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">White House called it 'nonexistent.' Epstein's estate later produced the book to a congressional subpoena — matching WSJ's reporting in every detail.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jul 23 2025</span>
+      <span class="cc-badge badge-gen">Investigative Report</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">WSJ reports Bondi told Trump in May his name is 'among many' in the files. Trump denies it.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.wsj.com" target="_blank" rel="noopener">Wall Street Journal</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">A federal judge also denies grand jury release the same day.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Aug–Sep 2025</span>
+      <span class="cc-badge badge-doj">DOJ Release</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Maxwell interview released — she says Trump and Epstein were 'friendly in social settings.' Rep. Massie files discharge petition.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.cbsnews.com" target="_blank" rel="noopener">DOJ Maxwell release</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Administration calls it 'not credible.' Discharge petition ultimately forces the EFTA.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Nov 12–19 2025</span>
+      <span class="cc-badge badge-leg">Legislation</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Epstein Files Transparency Act passes 427–1. Trump signs it, then posts calling it 'a Hoax' on Truth Social.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://truthsocial.com" target="_blank" rel="noopener">Wikipedia</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">30-day statutory clock begins. Dec 19 deadline set.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Dec 19 2025</span>
+      <span class="cc-badge badge-doj">DOJ Release</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">DOJ releases partial batch — 500+ pages entirely blacked out. Sixteen files vanish from the webpage within 24 hrs.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.justice.gov" target="_blank" rel="noopener">DOJ release</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Faulty PDF redactions allow public to read some names. Missed the statutory deadline.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jan 30 2026</span>
+      <span class="cc-badge badge-doj">DOJ Release</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">DOJ releases 3M+ pages, 2,000 videos, 180,000 images. Declares it 'final.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.cnn.com" target="_blank" rel="noopener">DOJ release</a>&nbsp;&middot;&nbsp;<a class="flight-link" href="https://imanebayoub.github.io/Epstein-Flight-Explorer/" target="_blank" rel="noopener">&#9992; Flight Explorer</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">NPR later finds DOJ removed FBI records related to Trump accusations. A 6th release on Mar 5 backfills prosecution memos initially withheld as 'privileged.'</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Feb–Mar 2026</span>
+      <span class="cc-badge badge-inv">Investigation</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">NPR finds DOJ removed FBI records related to Trump accusations. 6th release on Mar 5 backfills prosecution memos withheld as 'privileged.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.npr.org" target="_blank" rel="noopener">NPR investigation Feb 24 2026</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Only ~2% of total Epstein data released under Bondi's tenure. Bondi fired Apr 2 2026.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Oct 28 2002</span>
+      <span class="cc-badge badge-tv">Interview</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Trump tells New York Magazine: 'I've known Jeff for fifteen years. Terrific guy... he likes beautiful women as much as I do, and many of them are on the younger side.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://nymag.com" target="_blank" rel="noopener">New York Magazine</a>&nbsp;&middot;&nbsp;<a class="flight-link" href="https://imanebayoub.github.io/Epstein-Flight-Explorer/" target="_blank" rel="noopener">&#9992; Flight Explorer</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Open, on-record praise at the time of print. Flight logs and photographs place Trump and Epstein together repeatedly at Mar-a-Lago and on Epstein's jet throughout the 1990s.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jul 7 2019</span>
+      <span class="cc-badge badge-tv">Interview</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'I had a falling out with him a long time ago. I don't think I've spoken to him for 15 years. I wasn't a fan.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.reuters.com" target="_blank" rel="noopener">Reuters</a>&nbsp;&middot;&nbsp;<a class="flight-link" href="https://imanebayoub.github.io/Epstein-Flight-Explorer/" target="_blank" rel="noopener">&#9992; Flight Explorer</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Directly contradicts the 2002 'terrific guy' endorsement. Flight logs show joint travel as recently as 1997. Michael Wolff's 2017 audio captures Epstein describing Trump as 'my closest friend for 10 years.'</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jan 2024</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'I'd never been on Epstein's plane.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://truthsocial.com" target="_blank" rel="noopener">Truth Social</a>&nbsp;&middot;&nbsp;<a class="flight-link" href="https://imanebayoub.github.io/Epstein-Flight-Explorer/" target="_blank" rel="noopener">&#9992; Flight Explorer</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">DOJ-released flight logs (December 2025) show Trump flew on Epstein's plane at least eight times between 1993 and 1996.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Nov 13 2025</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Called the Epstein issue a 'Jeffrey Epstein Hoax' and a deflection tactic by Democrats.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://truthsocial.com" target="_blank" rel="noopener">Truth Social</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">EFTA passed 427-1 five days later. The Epstein Files Transparency Act received near-unanimous bipartisan support.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Nov 15 2025</span>
+      <span class="cc-badge badge-af1">Air Force One</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'I know nothing about that' regarding Epstein emails. Called it a 'Democrat Hoax.' Snapped at reporter: 'Quiet, piggy.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.wsj.com" target="_blank" rel="noopener">Air Force One pool</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">WSJ had already reported in July 2025 that Bondi had privately told Trump his name appeared in the files.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Dec 23 2025</span>
+      <span class="cc-badge badge-doj">DOJ Release</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">DOJ releases files showing Trump flew on Epstein's plane at least eight times between 1993 and 1996.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.justice.gov" target="_blank" rel="noopener">DOJ Files</a>&nbsp;&middot;&nbsp;<a class="flight-link" href="https://imanebayoub.github.io/Epstein-Flight-Explorer/" target="_blank" rel="noopener">&#9992; Flight Explorer</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Directly contradicts Trump's January 2024 Truth Social claim: 'I'd never been on Epstein's plane.'</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Dec 26 2025</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Christmas message calling others 'Sleazebags who loved Jeffrey Epstein' but insisting 'I was actually the only one who did drop Epstein... long before it became fashionable.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://truthsocial.com" target="_blank" rel="noopener">Truth Social</a>&nbsp;&middot;&nbsp;<a class="flight-link" href="https://imanebayoub.github.io/Epstein-Flight-Explorer/" target="_blank" rel="noopener">&#9992; Flight Explorer</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Flight logs show at least 8 shared flights 1993–1996. Wolff audio: Epstein calls Trump 'my closest friend for 10 years' in 2017.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Feb 16 2026</span>
+      <span class="cc-badge badge-pc">Press Conference</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'I have nothing to hide. I've been exonerated. I have nothing to do with Jeffrey Epstein.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.justice.gov" target="_blank" rel="noopener">Press Conference</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">FBI 302 records show Trump called Palm Beach Police Chief Reiter in July 2006 saying 'thank goodness you're stopping him.' EFTA01656152 lists Trump in FBI Prominent Names briefing alongside Dershowitz, Wexner, and others.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jan 31 2026</span>
+      <span class="cc-badge badge-legal">Legal / Media</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Trump threatens to sue journalist Michael Wolff after release of audio tapes where Epstein claims: 'I was Donald's closest friend for 10 years.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://judiciary.house.gov" target="_blank" rel="noopener">House Judiciary Exhibit</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Trump campaign calls it a 'false smear.' Audio submitted as congressional exhibit HHRG-119-JU08-20250227-SD006.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 2 2026</span>
+      <span class="cc-badge badge-news">News</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Pam Bondi fired. Multiple sources confirm Epstein files handling was the primary cause.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.cnn.com" target="_blank" rel="noopener">CNN</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">White House chief of staff Susie Wiles had acknowledged Bondi 'completely whiffed' on the Epstein files. Only ~2% of total Epstein data released under her tenure. House Oversight subpoena for Bondi testimony remains outstanding.</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 2: AN ILLEGAL WAR
+═══════════════════════════════════════════ -->
+<div id="tab-iran" class="tab-panel">
+  <div class="section-wrap">
+    <p class="section-intro">Every documented Trump statement on Operation Epic Fury — from the justification for going in to the contradictory duration claims, ceasefire announcements denied by Iran, and market-moving posts. Chronological. Sources linked.</p>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jun 24 2025</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">THE NUCLEAR SITES IN IRAN ARE COMPLETELY DESTROYED!</div></div>
+      <div class="cc-source"><a class="src-link" href="https://truthsocial.com" target="_blank" rel="noopener">Truth Social</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Directly contradicted by Feb 27 2026 press conference: Iran 'just can't quite get there' on renouncing nuclear weapons.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jun 30 2025</span>
+      <span class="cc-badge badge-tv">Interview</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'They were close to getting a nuclear bomb. Absolutely.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://apnews.com" target="_blank" rel="noopener">AP News</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Contradicts the June 24 claim that sites were 'completely destroyed' — if so, proximity to a bomb is moot.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Jan 2–16 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Threatened military action against Iran for killing protesters, then said killings stopped.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://apnews.com" target="_blank" rel="noopener">AP News</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Contradicted by reports showing death toll exceeding 7,000.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Feb 24 2026</span>
+      <span class="cc-badge badge-sp">State of the Union</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Cited Iran's nuclear capability as justification for military action.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.pbs.org/newshour" target="_blank" rel="noopener">Wikipedia</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Contradicts Trump's own prior statement that Iran's nuclear program was 'obliterated' after June 2025 strikes. Also contradicts US intelligence assessments.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Feb 28 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">8-minute Truth Social video announcing Operation Epic Fury.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.pbs.org/newshour" target="_blank" rel="noopener">PBS NewsHour</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">No congressional authorisation sought. War powers question raised immediately by members of both parties.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Mar 1 2026</span>
+      <span class="cc-badge badge-sp">Speech / Rally</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'Four to five weeks, but we have capability to do it in a day.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.politifact.com" target="_blank" rel="noopener">PBS NewsHour</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">War entered week 8+ with no resolution. Four-to-five week claim abandoned without acknowledgement.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Mar 7 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'It's over. As far as I'm concerned the war is over militarily.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.politifact.com" target="_blank" rel="noopener">PBS NewsHour</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Iran was simultaneously attacking US bases and allies. War continued 7+ weeks after this statement.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Mar 9 2026</span>
+      <span class="cc-badge badge-pc">Press Conference</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">War 'very complete.' Duration would be 'as long as it's necessary' / 'I feel it in my bones.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.politifact.com" target="_blank" rel="noopener">PBS NewsHour</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">War was far from complete. Duration claim contradicted all prior estimates of four to five weeks.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Mar 13 2026</span>
+      <span class="cc-badge badge-pc">Press Conference</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'It'll be as long as it's necessary' and over 'when I feel it in my bones.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.politifact.com" target="_blank" rel="noopener">PolitiFact</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Abandons the firm 4–5 week timeline entirely with no acknowledgement.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Mar 14 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'Iran is totally defeated and wants a deal — But not a deal that I would accept!'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://truthsocial.com" target="_blank" rel="noopener">Truth Social</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">War continued for weeks after. Iran denied wanting any deal on these terms.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Mar 15 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Accused Iran of using AI to spread disinformation, claiming 'kamikaze boats' don't exist and a rally was 'totally AI generated.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.reuters.com" target="_blank" rel="noopener">Truth Social</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Reuters verified real boats and real crowds.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Mar 20 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'We've won militarily.' Rejected Pope Leo XIV's ceasefire call: 'you don't do a ceasefire when you're literally obliterating the other side.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.politifact.com" target="_blank" rel="noopener">PBS NewsHour</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Iran continued missile and drone strikes. Strait remained closed. Hezbollah resumed hostilities in Lebanon.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Mar 21 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Ultimatum: open the Strait of Hormuz or face strikes on power plants.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.congress.gov" target="_blank" rel="noopener">Congressional Research Service</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Iran did not open the strait. Power plants were not immediately struck. Trump extended the deadline twice.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Mar 23 2026 07:05 ET</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Five-day pause on Iranian infrastructure strikes announced — 'productive talks.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://newrepublic.com" target="_blank" rel="noopener">New Republic</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Iranian official: 'no direct contact with Trump not even through intermediaries.' Iran called Trump 'deceitful.' No deal reached.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 1 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'Iran's New Regime President has just asked the United States for a CEASEFIRE!' Also: 'Regime change was not our goal.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://apnews.com" target="_blank" rel="noopener">Truth Social</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Iran immediately called the ceasefire claim 'false and baseless.' Directly contradicts Feb 13 statement: regime change 'seems like the best thing that could happen.'</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 6 2026</span>
+      <span class="cc-badge badge-pc">Press Conference</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'Total destruction' threat. Also: 'negotiations going fine' with Iran 'negotiating in good faith.' Attributed war partly to Greenland tensions.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.cbsnews.com" target="_blank" rel="noopener">Axios</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Greenland attribution contradicts all other stated justifications. EC President Costa: escalation will not achieve ceasefire.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 7 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Most extreme statement — genocide-adjacent threat against Iran.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.aljazeera.com" target="_blank" rel="noopener">Al Jazeera</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">MTG called for 25th Amendment. House Minority Leader Jeffries: 'completely unhinged.' Ceasefire announced 90 minutes before deadline.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 7 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Ceasefire announced — 'A big day for World Peace!'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.nbcnews.com" target="_blank" rel="noopener">NBC News</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Strait remained closed. Iran attacked three ships in the Strait during the ceasefire. Trump later threatened to knock out all power plants and bridges.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 16 2026</span>
+      <span class="cc-badge badge-sp">Speech / Rally</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'Iran has fully and completely opened the Strait of Hormuz.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.politifact.com" target="_blank" rel="noopener">PBS NewsHour</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Iran had NOT fully opened the strait. Naval blockade remained. Trump immediately contradicted himself by saying blockade would remain 'until a deal is fully signed.'</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 18 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Told CBS Iran 'agreed to everything.' Also told Bloomberg Iran agreed to indefinite suspension of its nuclear program.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.cnn.com" target="_blank" rel="noopener">CNN</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Iranian officials outright rejected his assertions within 48 hours. Own officials anonymously told WSJ and CNN his posts were hampering peace talks.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 19 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Ceasefire violation claim + new threat: 'No more Mr. Nice Guy.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://time.com" target="_blank" rel="noopener">TIME</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">'No more Mr. Nice Guy' directly contradicts 'Total and complete victory' declared just 12 days earlier.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 20 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'I'm not going to let them rush me' on duration. Revised timeline to open-ended.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.politifact.com" target="_blank" rel="noopener">PBS NewsHour</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Trump himself said 'four to five weeks' on Mar 1. No acknowledgement of the contradiction.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 21 2026</span>
+      <span class="cc-badge badge-tv">Interview</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">'Oil is at historic lows. Nobody's making money.' Expressed optimism on peace deal.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://www.cnbc.com" target="_blank" rel="noopener">Fortune</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Goldman and IMF numbers directly contradict Trump's reassurance. Own officials anonymously told WSJ and CNN his Truth Social posts are hampering peace talks.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Apr 23 2026</span>
+      <span class="cc-badge badge-ts">Truth Social</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Claimed U.S. is in 'complete control' of Strait of Hormuz and ordered Navy to 'shoot and kill any boat' laying mines.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://apnews.com" target="_blank" rel="noopener">AP</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Issued during active ceasefire Trump himself extended 48 hours earlier. Iran ignored the order and attacked three ships.</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Feb 13 2026</span>
+      <span class="cc-badge badge-pc">Press Conference</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Regime change 'seems like that would be the best thing that could happen.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://apnews.com" target="_blank" rel="noopener">AP News</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Directly contradicts Apr 1 statement: 'Regime change was not our goal.'</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Feb 27 2026</span>
+      <span class="cc-badge badge-pc">Press Conference</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Iran 'just can't quite get there' on renouncing nuclear weapons.</div></div>
+      <div class="cc-source"><a class="src-link" href="https://apnews.com" target="_blank" rel="noopener">AP News</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Contradicts Jun 24 2025 claim that Iranian nuclear sites were 'completely destroyed.'</div>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-meta">
+      <span class="cc-date">Mar 2 2026</span>
+      <span class="cc-badge badge-pc">Press Conference</span>
+    </div>
+    <div class="cc-left">
+      <div class="cc-col-head head-claim">The claim</div>
+      <div class="cc-text"><div class="cc-quote">Iran had missiles that 'would soon have had missiles capable of reaching our beautiful America.'</div></div>
+      <div class="cc-source"><a class="src-link" href="https://apnews.com" target="_blank" rel="noopener">AP News</a></div>
+    </div>
+    <div class="cc-right">
+      <div class="cc-col-head head-reality">The reality</div>
+      <div class="cc-text">Contradicts Jun 24 2025 'completely destroyed' claim — if destroyed, capability to threaten the US is eliminated.</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 3: THE MONEY
+═══════════════════════════════════════════ -->
+<div id="tab-money" class="tab-panel">
+  <div class="section-wrap">
+    <p class="section-intro">A timestamped ledger of trading anomalies, prediction market patterns, and conflicts of interest connected to Trump administration announcements. Each entry shows the event, what moved in the markets, and who flagged it.</p>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Apr 9 2025</span>
+      <span class="cc-badge badge-mkt">Market Event</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">Trump announced a 90-day pause on tariffs. S&P 500 jumped almost 10% — one of its largest single-day gains since WWII.</div>
+      <div class="money-reality">18 minutes before the announcement, traders made large bets on the S&P 500 surging. Pattern flagged by Rep. Steven Horsford: 'That is a pattern.'</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://www.bbc.com" target="_blank" rel="noopener">BBC</a></div>
+  </div>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Dec 30 2025–Jan 2 2026</span>
+      <span class="cc-badge badge-pm">Prediction Market</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">Polymarket account 'Burdensome-Mix' bet $32,500 on Maduro leaving office before a US operation.</div>
+      <div class="money-reality">Won $436,000. Changed username immediately. Stopped betting. Pattern structurally identical to Iran ceasefire bets made weeks later.</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://www.bbc.com" target="_blank" rel="noopener">BBC</a></div>
+  </div>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Feb 2026</span>
+      <span class="cc-badge badge-pm">Prediction Market</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">Six new Polymarket accounts bet on a US strike on Iran.</div>
+      <div class="money-reality">Earned ~$1.2M combined. One account earned another $163K betting on a ceasefire by April 7.</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://www.dailypioneer.com" target="_blank" rel="noopener">Daily Pioneer</a></div>
+  </div>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Mar 9 2026 · 47 min before</span>
+      <span class="cc-badge badge-mkt">Market Event</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">47 minutes before a CBS journalist tweeted about a Trump interview signaling the war was 'very complete,' large volume of oil futures bets appeared.</div>
+      <div class="money-reality">Oil fell ~25%. The timing gap between bet and announcement is consistent with advance knowledge of the interview.</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://www.bbc.com" target="_blank" rel="noopener">BBC</a></div>
+  </div>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Mar 23 2026 · 06:49 ET</span>
+      <span class="cc-badge badge-mkt">Market Event</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">$1.5B+ in S&P 500 futures and contracts for >6 million barrels of oil traded in 2 minutes.</div>
+      <div class="money-reality">16 minutes later, Trump posted halting strikes. Oil fell ~15%, stocks rose ~4%. Sen. Murphy: 'Who was it? Trump? A family member? A White House staffer? This is corruption.'</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://www.ft.com" target="_blank" rel="noopener">FT</a></div>
+  </div>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Mar 23 2026</span>
+      <span class="cc-badge badge-pm">Platform</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">Both Polymarket and Kalshi tightened insider-trading rules the same day as the futures spike.</div>
+      <div class="money-reality">Donald Trump Jr. is an investor and adviser to both platforms. The simultaneous rule changes on the day of the spike were not publicly explained.</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://www.cbsnews.com" target="_blank" rel="noopener">Hindustan Times</a></div>
+  </div>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Apr 7 2026</span>
+      <span class="cc-badge badge-pm">Prediction Market</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">At least 50 new Polymarket accounts bet on a ceasefire hours before the announcement.</div>
+      <div class="money-reality">CFTC, SEC, and lawmakers called for investigations. Ceasefire was announced 90 minutes before Trump's self-imposed deadline.</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://apnews.com" target="_blank" rel="noopener">Gate Blog</a></div>
+  </div>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Apr 21 2026</span>
+      <span class="cc-badge badge-cong">Congress</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">Rep. Steven Horsford: '18 minutes before last year's tariff pause... 47 minutes before the President's announcement on Iran negotiations, someone shorted the oil market by hundreds of millions of dollars. That is a pattern.'</div>
+      <div class="money-reality">White House had warned staff not to bet on Iran war outcomes — suggesting awareness of the problem internally.</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://www.bbc.com" target="_blank" rel="noopener">House Press Release</a></div>
+  </div>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Apr 24 2026</span>
+      <span class="cc-badge badge-inv">Investigation</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">BBC found spikes in defense and energy stock trading just before Trump's major speeches.</div>
+      <div class="money-reality">The White House had warned staff not to bet on Iran war outcomes. SEC enforcement chief resigned. No criminal charges as of April 2026.</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://www.bbc.com" target="_blank" rel="noopener">BBC</a></div>
+  </div>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Ongoing</span>
+      <span class="cc-badge badge-coi">Conflict of Interest</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">Eric Trump and Donald Trump Jr. have invested in drone companies competing for Pentagon contracts during Operation Epic Fury.</div>
+      <div class="money-reality">No disclosure requirements applied. Pentagon contracts awarded without public tender process.</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://www.cbsnews.com" target="_blank" rel="noopener">CBS News</a></div>
+  </div>
+  <div class="money-row">
+    <div class="money-meta">
+      <span class="cc-date">Ongoing</span>
+      <span class="cc-badge badge-coi">Conflict of Interest</span>
+    </div>
+    <div class="money-body">
+      <div class="money-event">Jared Kushner — Trump's son-in-law and one of his Iran envoys — is seeking to raise billions for his private equity firm Affinity Partners from Gulf states with direct interests in the Iran conflict outcome.</div>
+      <div class="money-reality">Kushner participated in Iran negotiations while simultaneously fundraising from parties with strategic interests in the outcome.</div>
+    </div>
+    <div class="money-src"><a class="src-link" href="https://www.reuters.com" target="_blank" rel="noopener">Reuters</a></div>
+  </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 4: LEGAL TRACK
+═══════════════════════════════════════════ -->
+<div id="tab-legal" class="tab-panel">
+  <div class="section-wrap">
+    <p class="section-intro">Active proceedings across federal and state jurisdictions. Status as of April 27, 2026. This is not a complete list of all cases — it covers the proceedings most directly relevant to The Island Ledger's subject matter.</p>
+    <div class="table-wrap">
+      <table class="ev-table">
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Detail</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+    <tr>
+      <td class="case-cell"><div class="case-name">Trump convicted of 34 felony counts in Manhattan hush money case.</div><div class="case-type">Criminal conviction</div></td>
+      <td class="date-cell">May 2024</td>
+      <td><span class="s-pill s-pending">Appeal pending</span></td>
+      <td class="detail-cell">Sentenced Jan 2025 to unconditional discharge. Seeking to move to federal court; judge ruled Trump waited 'too long.' Appeal ongoing.</td>
+      <td class="src-cell"><a class="src-link" href="https://abcnews.go.com" target="_blank" rel="noopener">ABC News</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">Federal election interference (Jan 6) and classified documents cases.</div><div class="case-type">Federal cases</div></td>
+      <td class="date-cell">Nov 2024</td>
+      <td><span class="s-pill s-ok">Dismissed</span></td>
+      <td class="detail-cell">Cases formally dismissed by Special Counsel Jack Smith following Trump's 2024 election victory.</td>
+      <td class="src-cell"><a class="src-link" href="https://ballotpedia.org" target="_blank" rel="noopener">Ballotpedia</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">Trump appeals the $83.3M defamation judgment — E. Jean Carroll.</div><div class="case-type">Federal appeal</div></td>
+      <td class="date-cell">Sep 8 2025</td>
+      <td><span class="s-pill s-upheld">$83.3M upheld</span></td>
+      <td class="detail-cell">2nd Circuit upholds judgment in full, calling his conduct 'extraordinary and unprecedented.' Enforcement and further appeal possible.</td>
+      <td class="src-cell"><a class="src-link" href="https://www.pbs.org" target="_blank" rel="noopener">PBS News</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">$464M civil fraud judgment — Letitia James lawsuit.</div><div class="case-type">State appeal</div></td>
+      <td class="date-cell">Aug–Sep 2025</td>
+      <td><span class="s-pill s-ok">Penalty vacated</span></td>
+      <td class="detail-cell">NY Appeals Court slashes penalty to $0, though findings of fraud remain on the record.</td>
+      <td class="src-cell"><a class="src-link" href="https://www.cbsnews.com" target="_blank" rel="noopener">CBS News</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">Trump v. Dow Jones · $20B defamation — filed day after WSJ birthday book story. Defendants include Rupert Murdoch personally.</div><div class="case-type">Federal civil</div></td>
+      <td class="date-cell">Jul 18 2025</td>
+      <td><span class="s-pill s-pending">Pending dismissal ruling</span></td>
+      <td class="detail-cell">Assigned to Judge Darrin Gayles (Obama appointee). Trump had hoped for Judge Aileen Cannon — he did not get her. Murdoch told Trump he would 'take care of it.' He did not.</td>
+      <td class="src-cell"><a class="src-link" href="https://www.courtlistener.com" target="_blank" rel="noopener">CourtListener</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">Trump v. IRS · $10B suit over leaked tax returns.</div><div class="case-type">Federal civil</div></td>
+      <td class="date-cell">Jan 2026</td>
+      <td><span class="s-pill s-active">Hearing May 27</span></td>
+      <td class="detail-cell">Judge questions whether a sitting president can sue the government. Hearing set for May 27, 2026.</td>
+      <td class="src-cell"><a class="src-link" href="https://www.politico.com" target="_blank" rel="noopener">Politico</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">Trump asks NY's top court to vacate the $500M civil fraud judgment, calling it 'political hostility.'</div><div class="case-type">State appeal</div></td>
+      <td class="date-cell">Apr 8 2026</td>
+      <td><span class="s-pill s-pending">Pending</span></td>
+      <td class="detail-cell">Original penalty slashed to $0 on earlier appeal, but fraud findings remain. New appeal seeks to erase findings.</td>
+      <td class="src-cell"><a class="src-link" href="https://www.courthousenews.com" target="_blank" rel="noopener">Courthouse News</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">Jan. 6 civil lawsuits — immunity motion denied at discovery phase.</div><div class="case-type">Federal civil</div></td>
+      <td class="date-cell">Apr 21–29 2026</td>
+      <td><span class="s-pill s-active">Discovery phase</span></td>
+      <td class="detail-cell">Judge ordered Trump to explain by Apr 29 why discovery should not proceed.</td>
+      <td class="src-cell"><a class="src-link" href="https://lawandcrime.com" target="_blank" rel="noopener">Law & Crime</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">Freedom of the Press Foundation v. Trump — challenges OLC opinion declaring Presidential Records Act 'unconstitutional.'</div><div class="case-type">Federal challenge</div></td>
+      <td class="date-cell">Apr 24 2026</td>
+      <td><span class="s-pill s-active">Ongoing</span></td>
+      <td class="detail-cell">Ongoing. If upheld, would eliminate presidential records transparency obligations.</td>
+      <td class="src-cell"><a class="src-link" href="https://clearinghouse.net" target="_blank" rel="noopener">Clearinghouse</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">Over 750 active lawsuits challenging executive orders and policies.</div><div class="case-type">Multi-jurisdiction</div></td>
+      <td class="date-cell">Ongoing · Apr 2026</td>
+      <td><span class="s-pill s-active">>750 active</span></td>
+      <td class="detail-cell">Covers birthright citizenship, federal funding cuts, immigration enforcement, and agency eliminations.</td>
+      <td class="src-cell"><a class="src-link" href="https://allaboutlawyer.com" target="_blank" rel="noopener">AllAboutLawyer</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">Rusk v. Trump, et al. — civil lawsuit against Trump, Marjorie Taylor Greene, and others.</div><div class="case-type">Federal civil</div></td>
+      <td class="date-cell">Jan 15 2026</td>
+      <td><span class="s-pill s-active">Open · 9th Circuit</span></td>
+      <td class="detail-cell">Open in 9th Circuit as of April 2026.</td>
+      <td class="src-cell"><a class="src-link" href="https://unicourt.com" target="_blank" rel="noopener">UniCourt</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">Wolff v. Melania Trump — anti-SLAPP suit filed after Melania threatened Wolff with $1B defamation suit over Epstein audio tapes.</div><div class="case-type">Federal civil</div></td>
+      <td class="date-cell">Jan 31 2026</td>
+      <td><span class="s-pill s-active">Procedural</span></td>
+      <td class="detail-cell">Procedural stage — service dispute ongoing.</td>
+      <td class="src-cell"><a class="src-link" href="https://variety.com" target="_blank" rel="noopener">Variety</a></td>
+    </tr>
+    <tr>
+      <td class="case-cell"><div class="case-name">GAO opens formal investigation into Epstein files handling and DOJ release process.</div><div class="case-type">Congressional oversight</div></td>
+      <td class="date-cell">Mar 11 2026</td>
+      <td><span class="s-pill s-active">Active</span></td>
+      <td class="detail-cell">Active as of April 2026. Bondi subpoena outstanding and unresolved at time of her firing.</td>
+      <td class="src-cell"><a class="src-link" href="https://www.cbsnews.com" target="_blank" rel="noopener">CBS News</a></td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /page-wrap -->
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 80, behavior: 'smooth'});
+}
+</script>
+
+</body>
+</html>
